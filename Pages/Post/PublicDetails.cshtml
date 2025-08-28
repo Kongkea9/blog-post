@@ -1,0 +1,91 @@
+﻿@page "{id:int}"
+@model Blog_Post.Pages.Post.PublicDetailsModel
+@{
+    ViewData["Title"] = Model.Post.Title;
+}
+
+<div class="container mt-5">
+    <h1 class="text-center mb-5 display-5 fw-bold">Blog Detail</h1>
+    <div class="row">
+   
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-5">
+                <img src="~/upload/@Model.Post.Thumbnail" class="card-img-top" style="max-height:550px;" alt="@Model.Post.Title" />
+                <div class="card-body">
+                    <h1 class="fw-bold mb-2">@Model.Post.Title</h1>
+
+                    <p class="text-muted mb-3">
+                        <small>
+                            By <strong>@Model.Post.CreatedBy</strong> | @Model.Post.CreatedAt.ToString("MMM dd, yyyy hh:mm tt")
+                        </small>
+                    </p>
+                    <p class="mb-2"><span class="badge bg-primary me-2">@Model.Post.Category.Name</span></p>
+                    <p>
+                        
+                        @foreach (var tag in Model.Post.Tags)
+                        {
+                            <span class="badge bg-info text-dark me-1">@tag.Name</span>
+                        }
+                    </p>
+
+                
+                    <div class="post-content">
+                        @Model.Post.Content
+                    </div>
+                </div>
+            </div>
+
+      
+            @if (Model.SearchResults.Any())
+            {
+                <h4 class="mt-5">Search Results</h4>
+                <div class="row g-4">
+                    @foreach (var post in Model.SearchResults)
+                    {
+                        <div class="col-md-6">
+                            <div class="card shadow-sm h-100">
+                                <img src="~/upload/@post.Thumbnail" class="card-img-top" style="height:200px; object-fit:cover;" alt="@post.Title" />
+                                <div class="card-body">
+                                    <h5>@post.Title</h5>
+                                    <p class="text-muted">
+                                        <small>By <strong>@post.CreatedBy</strong> | @post.CreatedAt.ToString("MMM dd, yyyy")</small>
+                                    </p>
+                                    <p>@post.Content.Substring(0, Math.Min(post.Content.Length, 120))...</p>
+                                    <a asp-page="/Post/PublicDetails" asp-route-id="@post.Id" class="btn btn-sm btn-outline-primary">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="col-lg-4">
+  
+            <div class="card mb-4 shadow-sm border-0 p-3">
+                <form method="get" asp-page="/Index">
+                    <div class="input-group mb-3">
+                        <input type="text" name="search" class="form-control" placeholder="Search posts..." />
+                        <button class="btn btn-dark" type="submit">Go</button>
+                    </div>
+                </form>
+            </div>
+
+
+            <div class="card mb-4 shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Tags</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var tag in Model.Tags)
+                        {
+                            <a asp-page="/Index" asp-route-tagId="@tag.Id" class="badge bg-secondary text-decoration-none">@tag.Name</a>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

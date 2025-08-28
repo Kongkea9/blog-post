@@ -1,0 +1,121 @@
+﻿@page
+@model Blog_Post.Pages.Post.Index2Model
+@{
+    ViewData["Title"] = "Edit Post";
+}
+
+<div class="container my-5">
+    <div class="row">
+        <div class="d-flex justify-content-between mb-2">
+            <h3>Edit Post</h3>
+            <a class="btn btn-success" asp-page="/post/index">Back</a>
+        </div>
+
+        <div class="col-lg-12">
+            <div class="card p-3">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <form method="POST" enctype="multipart/form-data">
+                    <input type="hidden" asp-for="Post.Id" />
+
+                
+                    <div class="mb-3">
+                        <label asp-for="Post.Title" class="form-label">Title</label>
+                        <input type="text" class="form-control" asp-for="Post.Title" />
+                        <span asp-validation-for="Post.Title" class="text-danger"></span>
+                    </div>
+
+             
+                    <div class="mb-3">
+                        <label asp-for="Post.Content" class="form-label">Content</label>
+                        <textarea class="form-control" asp-for="Post.Content" rows="5"></textarea>
+                        <span asp-validation-for="Post.Content" class="text-danger"></span>
+                    </div>
+
+             
+                    <div class="mb-3">
+                        <label>Thumbnail</label><br />
+
+                
+                        <input asp-for="Post.ImgFile" id="imgFileInput" type="file" class="form-control mt-3"
+                               accept="image/*" onchange="previewImage(event)" />
+
+              
+                        <img id="previewImg" src="~/upload/@Model.Post.Thumbnail"
+                             alt="Post image" style="width:300px; height:300px; border:1px solid #ccc; margin-top:10px" />
+
+            
+                        <div class="mt-2 text-muted">
+                            <small>Current Image: <span id="imgFileName">@Model.Post.Thumbnail</span></small>
+                        </div>
+
+
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" asp-for="ClearImage" id="ClearImage" onchange="clearNewImage()" />
+                            <label class="form-check-label" for="ClearImage">Clear image</label>
+                        </div>
+                    </div>
+
+
+     
+                    <div class="mb-3">
+                        <label asp-for="SelectedCategory" class="form-label">Category</label>
+                        <select class="form-select" asp-for="SelectedCategory" asp-items="Model.CategoryItems">
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+
+             
+                    <div class="mb-3">
+                        <label class="form-label">Tags</label>
+                        <div class="tag-wrapper">
+                            @foreach (var tag in Model.Tags)
+                            {
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="SelectedTags" value="@tag.Id"
+                                           @(Model.SelectedTags.Contains(tag.Id) ? "checked" : "") />
+                                    <label class="form-check-label">@tag.Name</label>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Update</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var originalImg = "@Url.Content("~/upload/" + Model.Post.Thumbnail)";
+        var originalFileName = "@Model.Post.Thumbnail";
+
+        function previewImage(event) {
+            var reader = new FileReader();
+            reader.onload = function () {
+                var output = document.getElementById('previewImg');
+                output.src = reader.result;
+                document.getElementById('ClearImage').checked = false;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+
+            // Show selected file name
+            var fileName = event.target.files[0].name;
+            document.getElementById('imgFileName').textContent = fileName;
+        }
+
+        function clearNewImage() {
+            var checkBox = document.getElementById('ClearImage');
+            var imgInput = document.getElementById('imgFileInput');
+            var output = document.getElementById('previewImg');
+            var fileNameLabel = document.getElementById('imgFileName');
+
+            if (checkBox.checked) {
+                imgInput.value = "";
+                output.src = originalImg;
+                fileNameLabel.textContent = originalFileName;
+            }
+        }
+    </script>
+}

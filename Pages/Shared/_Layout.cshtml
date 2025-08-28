@@ -7,11 +7,11 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Blog_Post.styles.css" asp-append-version="true" />
-    @RenderSection("styles", required: false)")
+    @RenderSection("styles", required: false)
+    @RenderSection("Script", required: false)
 </head>
 <body>
     <header>
-
 
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container">
@@ -27,37 +27,11 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Category 1</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">Category 2</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link active" href="#">Category 3</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle"
-                               href="#"
-                               id="navbarDropdown"
-                               role="button"
-                               data-bs-toggle="dropdown"
-                               aria-expanded="false">
-                                Manage
-                            </a>
-                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li>
-                                    <a class="dropdown-item" asp-page="/Category/index">Category</a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="./admin/tag/index.html">Tag</a>
-                                </li>
-                                <li><hr class="dropdown-divider" /></li>
-                                <li>
-                                    <a class="dropdown-item" href="./admin/post/index.html">Post</a>
-                                </li>
-                            </ul>
-                        </li>
+                   
+                 
+
+                        <partial name="_LoginPartial" />
+
                     </ul>
                 </div>
             </div>
@@ -71,11 +45,9 @@
         </main>
     </div>
 
-
-
     <footer class="py-5 bg-dark">
         <div class="container">
-            <p class="m-0 text-center text-white">
+            <p class="m-0 text-center text-white mb-0">
                 Copyright &copy; Your Website 2022
             </p>
         </div>
@@ -88,3 +60,9 @@
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
+
+
+
+
+
+

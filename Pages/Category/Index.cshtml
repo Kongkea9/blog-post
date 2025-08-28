@@ -1,55 +1,122 @@
-﻿@page
+﻿
+@page
 @model Blog_Post.Pages.Category.IndexModel
 @{
-	ViewData["Title"] = "Category";	
+    ViewData["Title"] = "Category";
 }
 
- <div class="container my-5">
-      <div class="row">
+<div class="container my-5">
+    <div class="row">
         <div class="d-flex justify-content-between mb-2">
-          <h3>Category List</h3>
-          <a class="btn btn-success" asp-page="/Category/Create" role="button"
-            >Create</a >
+            <h3>Category List</h3>
+            <a class="btn btn-success" asp-page="/category/create" role="button">Create</a>
         </div>
-        <!-- Blog entries-->
+
         <div class="col-lg-12">
-          <div class="card p-3">
-            <table
-              id="datatable"
-              class="table table-striped"
-              style="width: 100%"
-            >
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>Category</th>
-                  <th style="width: 100px">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>Page</td>
-                  <td>
-                    <a
-                      class="btn btn-primary btn-sm"
-                      href="create_edit.html"
-                      role="button"
-                      >Edit</a
-                    >
-                  </td>
-                </tr>
-   
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th>No</th>
-                  <th>Tag</th>
-                  <th>Action</th>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+
+
+
+
+            <form class="my-3" asp-page-handler="Search" method="post">
+                <div class="row g-3 align-items-center">
+                    <div class="col-auto">
+                        <input type="text" asp-for="SearchText" class="form-control">
+                    </div>
+                    <div class="col-auto">
+                        <button class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+            </form>
+
+
+            @if (Model.Categories.Count() > 0)
+            {
+                <!-- Delete Modal -->
+                <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h1 class="modal-title fs-5" id="staticBackdropLabel">Delete</h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Are you sure?</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-3">
+                    <table id="datatable" class="table table-striped" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Category</th>
+                                <th>Created By / At</th>
+                                <th>Updated By / At</th>
+                                <th style="width:120px">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int i = 0;
+                                foreach (var item in Model.Categories)
+                                {
+                                    <tr>
+                                        <td>@(++i)</td>
+                                        <td>@item.Name</td>
+                                        <td>
+                                            <span class="badge bg-info text-dark">@item.CreatedBy</span><br />
+                                            <small class="text-muted">@item.CreatedAt.ToString("MMM dd, yyyy hh:mm tt")</small>
+                                        </td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(item.UpdatedBy))
+                                            {
+                                                <span class="badge bg-warning text-dark">@item.UpdatedBy</span>
+                                
+                                                <br />
+                                                <small class="text-muted">@item.UpdatedAt?.ToString("MMM dd, yyyy hh:mm tt")</small>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">—</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <a class="btn btn-primary btn-sm" asp-page="/category/edit" asp-route-id="@item.Id" role="button">Edit</a>
+                                            <form id="form-@item.Id" asp-route-id="@item.Id" method="post" style="display:inline;">
+                                                <button data-id="@item.Id" data-bs-toggle="modal" data-bs-target="#staticBackdrop" class="btn btn-danger btn-sm">Delete</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <partial name="_EmptyPartialView"></partial>
+            }
         </div>
-      </div>
     </div>
+</div>
+
+@section Scripts {
+    <script>
+        let formId = 0;
+        $("td button[data-bs-target='#staticBackdrop']").click((e) => {
+            e.preventDefault();
+            formId = e.currentTarget.dataset.id;
+        });
+
+        $("#confirmDeleteBtn").click(() => {
+            $("#form-" + formId).submit();
+        });
+    </script>
+}

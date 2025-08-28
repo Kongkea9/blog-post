@@ -1,15 +1,97 @@
-﻿@page
-@model IndexModel
+﻿
+@page
+@model Blog_Post.Pages.IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Home";
 }
 
-@section styles {
-    <link href="~/css/MyStyless" />
+<div class="container mt-5">
+    <h1 class="text-center mb-5 display-5 fw-bold">My Blog</h1>
 
-}
+    <div class="row">
+        <!-- Main Blog Posts -->
+        <div class="col-lg-8">
+            @if (Model.Posts.Any())
+            {
+                <!-- Featured Post -->
+                var firstPost = Model.Posts.First();
+                <div class="card mb-5 shadow-sm border-1">
+                    <img src="~/upload/@firstPost.Thumbnail" class="card-img-top" style="height:550px;" alt="@firstPost.Title">
+                    <div class="card-body">
+                        
+                        <h2 class="card-title fw-bold">@firstPost.Title</h2>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+                
+
+
+                        <p class="text-muted mb-2">
+                            <small>By <strong>@firstPost.CreatedBy</strong> | @firstPost.CreatedAt.ToString("MMM dd, yyyy")</small>
+                        </p>
+                        <p class="card-text text-truncate-3">@firstPost.Content.Substring(0, Math.Min(firstPost.Content.Length, 300))...</p>
+                        <a asp-page="/Post/PublicDetails" asp-route-id="@firstPost.Id" class="btn btn-primary">Read More</a>
+                    </div>
+                </div>
+
+                <!-- Remaining Posts in 2-Column Grid -->
+                <div class="row g-4">
+                    @foreach (var post in Model.Posts.Skip(1))
+                    {
+                        <div class="col-md-6">
+                            <div class="card h-100 shadow-sm border-1">
+                                <img src="~/upload/@post.Thumbnail" class="card-img-top" style="height:300px;" alt="@post.Title">
+                                <div class="card-body">
+                                    <h5 class="card-title fw-semibold">@post.Title</h5>
+
+
+                                    <p class="text-muted mb-1"><small>By <strong>@post.CreatedBy</strong> | @post.CreatedAt.ToString("MMM dd, yyyy")</small></p>
+                                    <p class="card-text text-truncate-3">@post.Content.Substring(0, Math.Min(post.Content.Length, 150))...</p>
+                                    <a asp-page="/Post/PublicDetails" asp-route-id="@post.Id" class="btn btn-sm btn-outline-primary">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-center text-muted">No posts available.</p>
+            }
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Search Box -->
+            <div class="card mb-4 shadow-sm border-0">
+                <div class="card-body">
+                    <form method="get">
+                        <div class="input-group">
+                            <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="Search...">
+                            <button class="btn btn-dark" type="submit">Go</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="card mb-4 shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Tags</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var tag in Model.Tags)
+                        {
+                            <a asp-page="/Index" asp-route-tagId="@tag.Id" class="badge bg-secondary text-decoration-none">@tag.Name</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+ 
+
+
+
+
+

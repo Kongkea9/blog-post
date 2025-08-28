@@ -20,3 +20,19 @@ html {
 body {
   margin-bottom: 60px;
 }
+
+.form-control input-validation-error{
+    border: 1px solid red;
+    background-color : #ebb5b5
+}
+
+.text-truncate-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2em; 
+    max-height: 3.6em;
+    word-break: break-word;
+}

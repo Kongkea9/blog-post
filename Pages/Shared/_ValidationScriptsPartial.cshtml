@@ -1,2 +1,22 @@
 ﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
 <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+@model List<Blog_Post.Models.TagEntity>
+
+<div class="card p-3 mb-4 shadow-sm">
+    <form method="get" asp-page="/Index">
+        <input type="text" name="search" class="form-control mb-2" placeholder="Search..." />
+        <button type="submit" class="btn btn-dark w-100">Search</button>
+    </form>
+</div>
+
+<div class="card p-3 shadow-sm">
+    <h5>Tags</h5>
+    <div>
+        @foreach (var tag in Model)
+        {
+            <a asp-page="/Index" asp-route-tagId="@tag.Id" class="badge bg-secondary me-1 text-decoration-none">
+                @tag.Name
+            </a>
+        }
+    </div>
+</div>

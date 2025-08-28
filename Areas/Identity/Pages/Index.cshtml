@@ -1,0 +1,40 @@
+﻿@* @page
+@model Blog_Post.Areas.Identity.Pages.IndexModel
+@{
+
+    ViewData["Title"] = "Home";
+}
+
+<div class="row mt-4">
+    <!-- Left side: Posts -->
+    <div class="col-lg-9">
+        @foreach (var post in Model.Posts)
+        {
+            <div class="card mb-3">
+                <img src="~/upload/@post.Thumbnail" class="card-img-top" alt="@post.Title" />
+                <div class="card-body">
+                    <h5 class="card-title">@post.Title</h5>
+                    <p class="card-text">@post.Content.Substring(0, Math.Min(200, post.Content.Length))...</p>
+                    <a asp-page="/Blog/Details" asp-route-id="@post.Id" class="btn btn-primary">Read More</a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Right side: Search + Tags -->
+    <div class="col-lg-3">
+        <form asp-page-handler="Search" method="post">
+            <div class="input-group mb-3">
+                <input type="text" asp-for="SearchText" class="form-control" placeholder="Search...">
+                <button class="btn btn-outline-primary" type="submit">Go</button>
+            </div>
+        </form>
+
+        <h5>Tags</h5>
+        @foreach (var tag in Model.Tags)
+        {
+            <a asp-page="/Blog/Index" asp-route-tagId="@tag.Id" class="badge bg-secondary me-1">@tag.Name</a>
+        }
+    </div>
+</div>
+ *@

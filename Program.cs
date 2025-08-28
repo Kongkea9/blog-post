@@ -1,7 +1,19 @@
+using Blog_Post.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+//var connectionString = builder.Configuration.GetConnectionString("AppDBContextConnection") ?? throw new InvalidOperationException("Connection string 'AppDBContextConnection' not found.");
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+
+//register objects in ioc container 
+builder.Services.AddDbContext<AppDBContext>();  
+
+
+builder.Services.AddDefaultIdentity<AppUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<AppDBContext>();
 
 var app = builder.Build();
 
@@ -18,6 +30,8 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapRazorPages();
